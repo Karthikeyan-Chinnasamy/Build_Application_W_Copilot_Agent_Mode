@@ -17,9 +17,11 @@ export function getApiBaseUrl(portOverride: number | string = port): string {
   const normalizedPort = Number(portOverride) || 8000;
   const codespaceName = process.env.CODESPACE_NAME;
 
-  return codespaceName
-    ? `https://${codespaceName}-${normalizedPort}.app.github.dev`
-    : `http://localhost:${normalizedPort}`;
+  if (codespaceName) {
+    return `https://${codespaceName}-8000.app.github.dev`;
+  }
+
+  return `http://localhost:${normalizedPort}`;
 }
 
 app.get('/api/health', (_req, res) => {
