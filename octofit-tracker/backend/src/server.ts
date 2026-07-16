@@ -15,7 +15,7 @@ app.use(express.json());
 
 export function getApiBaseUrl(portOverride: number | string = port): string {
   const normalizedPort = Number(portOverride) || 8000;
-  const codespaceName = process.env.CODESPACE_NAME;
+  const codespaceName = process.env.CODESPACE_NAME || process.env.CODESPACES_NAME;
 
   return codespaceName
     ? `https://${codespaceName}-${normalizedPort}.app.github.dev`
